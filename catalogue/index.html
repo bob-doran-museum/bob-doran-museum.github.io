@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bob Doran Museum of Computing | Catalogue Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <img class="brand-logo" src="assets/logo.svg" alt="The Bob Doran Museum of Computing" />
+        <h1 class="visually-hidden">Bob Doran Museum of Computing</h1>
+        <span class="brand-sub">Catalogue prototype</span>
+    </div>
+    <nav class="view-switch">
+        <button class="view-btn is-active" data-view="browse">Browse</button>
+        <button class="view-btn" data-view="summary">Summary</button>
+        <button class="view-btn" data-view="check">Data check</button>
+    </nav>
+</header>
+
+<!-- BROWSE -->
+<main id="browse-view" class="view">
+    <div class="gallery-controls">
+        <input id="search" type="text" placeholder="Search ID, title, maker, model, description…" autocomplete="off" />
+        <select id="classFilter"><option value="">All classifications</option></select>
+        <select id="locationFilter"><option value="">All levels</option></select>
+        <select id="provFilter">
+            <option value="">Any provenance</option>
+            <option value="known">Provenance known</option>
+            <option value="unknown">Provenance unknown</option>
+        </select>
+        <select id="sortBy">
+            <option value="catalogue">Catalogue order</option>
+            <option value="id">ID (A–Z)</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="location">Level</option>
+        </select>
+        <button id="clearFilters" class="text-btn">Clear</button>
+        <span id="itemCount" class="item-count"></span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+</main>
+
+<!-- SUMMARY -->
+<main id="summary-view" class="view is-hidden">
+    <div class="check-wrap">
+        <h2>Collection summary</h2>
+        <p class="check-intro">Figures are calculated live from <code>data/artefacts.csv</code>. Click any bar to browse those items.</p>
+        <div id="summaryTotals" class="check-summary"></div>
+        <div id="summaryBody"></div>
+    </div>
+</main>
+
+<!-- DATA CHECK -->
+<main id="check-view" class="view is-hidden">
+    <div class="check-wrap">
+        <h2>Data validation</h2>
+        <p class="check-intro">Automated checks run against every row in <code>data/artefacts.csv</code> on load. Nothing is changed for you; this only shows where to look.</p>
+        <div id="checkSummary" class="check-summary"></div>
+        <div class="photo-check">
+            <button id="photoCheckBtn" class="action-btn">Check photos</button>
+            <span id="photoCheckStatus" class="photo-check-status">Confirms every media_id has a matching file in /photos.</span>
+        </div>
+        <div id="photoResults"></div>
+        <div id="checkResults" class="check-results"></div>
+    </div>
+</main>
+
+<!-- DETAIL OVERLAY -->
+<div id="overlay" class="overlay is-hidden">
+    <div class="overlay-backdrop"></div>
+    <div class="overlay-panel">
+        <div class="overlay-bar">
+            <button id="prevItem" class="nav-btn">&larr; Previous</button>
+            <span id="overlayPos" class="overlay-pos"></span>
+            <button id="nextItem" class="nav-btn">Next &rarr;</button>
+            <button id="closeOverlay" class="close-btn">&times; Close</button>
+        </div>
+        <div id="detail"></div>
+    </div>
+</div>
+
+<footer class="attribution">
+    Catalogue system developed by Zaki Abrahimi, BSc (Hons) Computer Science, University of Auckland, School of Computer Science, 2026.
+</footer>
+
+<!-- Local copy first so the demo works without internet; CDN as a backup -->
+<script src="lib/papaparse.min.js"></script>
+<script>window.Papa || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"><\/script>')</script>
+<script src="app.js"></script>
+</body>
+</html>
